@@ -1,0 +1,19 @@
+# Everything personal lives in local/. Only its README is tracked here, in the upstream template.
+# In YOUR copy (made with "Use this template"), you may track local/wall.toml, pages/, connectors/ and site/:
+# remove the two lines below there if you want them in git. Secrets never go in local/ either way.
+/local/*
+!/local/README.md
+
+# never commit secrets or state, wherever they are
+*.secret
+*.token
+secrets/
+wall-secrets.txt
+*.db
+*.db-journal
+*.db-wal
+
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
