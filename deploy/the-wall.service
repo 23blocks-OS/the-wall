@@ -1,0 +1,46 @@
+# The Wall. Install: sudo cp deploy/the-wall.service /etc/systemd/system/ and edit the two paths marked EDIT.
+# It runs as root so it can read the secrets in /etc/the-wall/secrets (root-only, 600) and own the owner socket,
+# but with almost every power taken away: no capabilities, a read-only system, its own /tmp.
+[Unit]
+Description=The Wall (a calm, private dashboard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# EDIT: where your copy of the repository lives
+WorkingDirectory=/opt/the-wall
+# EDIT: the same path; the config is local/wall.toml in the repository
+ExecStart=/usr/bin/python3 -I /opt/the-wall/bin/wall serve
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=the-wall
+RuntimeDirectoryMode=0700
+StateDirectory=the-wall
+StateDirectoryMode=0700
+UMask=0077
+
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/the-wall /etc/the-wall/secrets /run/the-wall
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

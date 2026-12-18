@@ -1,0 +1,47 @@
+# The Wall for a household: the family calendar and one Gmail inbox, on a TV in the kitchen.
+# Copy this file to local/wall.toml and change it. Secrets never go here: this file only NAMES them.
+# Check it with: bin/wall check
+
+title = "Home"
+timezone = "America/New_York"            # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+pages = ["main", "calendar", "mail"]
+
+[server]
+listen = "0.0.0.0:23130"                 # the shared view: counts and busy times only. The TV opens this.
+state_dir = "/var/lib/the-wall"
+secrets_dir = "/etc/the-wall/secrets"
+
+[privacy]
+gate = "tailscale"                       # details (titles, senders) only on your own devices
+
+[privacy.tailscale]
+socket = "/run/the-wall/owner.sock"      # `tailscale serve` proxies to this root-only socket
+logins = ["parent@example.com"]          # the Tailscale login(s) that may see details
+device_ips = ["192.0.2.10", "192.0.2.11"]  # your phone and laptop's Tailscale addresses (tailscale ip -4)
+
+[[screens]]
+name = "kitchen"
+pages = ["main", "calendar"]             # the TV never shows the Mail page, not even its counts
+rotate_seconds = 90
+
+[[connectors]]
+id = "family"
+type = "ics_calendar"
+calendars = [
+  { name = "family", label = "Family" },   # its link: bin/wall connect family family   (secret calendar.family)
+  { name = "school", label = "School" },
+]
+me = ["parent@example.com"]              # events you declined are left out
+
+[[connectors]]
+id = "mail"
+type = "mail"
+owner = "the Rivera family"
+about = "A family of four. Mail from school, the doctor and family members matters most."
+me_addresses = ["parent@example.com"]
+use_model = false                        # no local model: rules set newsletters and receipts apart; mail from people shows
+digest_at = ""
+mailboxes = [
+  # IMAP with an app password (docs/connect-mail.md). Load it: bin/wall connect mail home   (secret mail.home.password)
+  { name = "home", provider = "imap", host = "gmail", user = "parent@example.com" },
+]

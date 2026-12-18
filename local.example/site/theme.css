@@ -1,0 +1,6 @@
+/* Your look, on top of the core one. Copy to local/site/theme.css. Only change tokens here; see docs/customize.md. */
+:root{
+ --paper:light-dark(#F4F1EA,#141311);
+ --ink:light-dark(#1B1915,#EDEAE2);
+ /* Fonts: put .woff2 files in local/site/fonts/ and declare them here with @font-face (self-hosted: no font CDN). */
+}

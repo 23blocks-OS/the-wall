@@ -1,0 +1,63 @@
+# The Wall for a small business: two calendars, a Microsoft 365 mailbox with aliases, a local model that sorts mail,
+# and the stats of the machine it runs on. A screen in the office shows counts only; the owner sees details on
+# their own devices, behind Tailscale.
+# Copy this file to local/wall.toml and change it. Secrets never go here: this file only NAMES them.
+
+title = "Example Studio"
+timezone = "America/Chicago"
+pages = ["main", { id = "calendar", title = "Today" }, "mail", "machines"]
+
+[server]
+listen = "127.0.0.1:23130"               # the kiosk on this machine; put a LAN address here for a TV
+state_dir = "/var/lib/the-wall"
+secrets_dir = "/etc/the-wall/secrets"
+
+[privacy]
+gate = "tailscale"
+
+[privacy.tailscale]
+socket = "/run/the-wall/owner.sock"
+logins = ["owner@example.com"]
+device_ips = ["192.0.2.20", "192.0.2.21"]
+
+[[screens]]
+name = "office"
+pages = ["main", "calendar", "mail", "machines"]
+rotate_seconds = 120
+
+# A local model on this machine or another one on your network (docs/local-model.md). Mail text goes only here.
+[local_model]
+url = "http://192.0.2.50:11434/v1/chat/completions"   # Ollama's OpenAI-compatible endpoint
+model = "llama3.1:8b"
+parallel = 1
+# api_key_secret = "local_model.key"     # only if your endpoint wants a key
+
+[[connectors]]
+id = "calendars"
+type = "ics_calendar"
+calendars = [
+  { name = "work", label = "Studio" },       # Microsoft 365: Publish a calendar, the ICS link
+  { name = "personal", label = "Personal" }, # Google: Secret address in iCal format
+]
+me = ["owner@example.com", "owner@example.org"]
+
+[[connectors]]
+id = "mail"
+type = "mail"
+owner = "the owner of Example Studio"
+about = "A five-person design studio. Customers are clinics and shops that buy websites and support plans."
+me_addresses = ["owner@example.com"]
+me_domains = ["example.com", "example.org"]
+aliases = { "hello@example.com" = "Sales", "support@example.com" = "Support", "@example.org" = "The shop" }
+digest_at = "07:00"
+mailboxes = [
+  # Microsoft 365: register your own Entra app (docs/connect-mail.md), put its Application (client) ID here.
+  # Sign in: bin/wall connect mail work   (prints a code; secret mail.work.token)
+  { name = "work", provider = "microsoft", client_id = "00000000-0000-0000-0000-000000000000" },
+]
+
+[[connectors]]
+id = "server"
+type = "machine_stats"
+label = "Office server"
+disks = { system = "/", backups = "/srv/backups" }

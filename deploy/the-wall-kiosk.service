@@ -1,0 +1,24 @@
+# Optional: a screen that shows the wall full screen at boot (a TV or a small monitor on the machine itself).
+# Needs: sudo apt install cage chromium   (on Raspberry Pi OS the browser package is chromium-browser)
+# Install: sudo cp deploy/the-wall-kiosk.service /etc/systemd/system/ and edit the lines marked EDIT.
+# The kiosk opens the SHARED view (counts only) on 127.0.0.1: never point a shared screen at the owner view.
+[Unit]
+Description=The Wall on this machine's screen (cage + Chromium kiosk)
+After=the-wall.service systemd-user-sessions.service
+Wants=the-wall.service
+Conflicts=getty@tty1.service
+
+[Service]
+# EDIT: a normal user that is NOT root (the browser never runs as root)
+User=wall-kiosk
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+# EDIT: the screen name from [[screens]] in local/wall.toml; the browser may be chromium-browser on Raspberry Pi OS
+ExecStart=/usr/bin/cage -d -- /usr/bin/chromium --kiosk --incognito --noerrdialogs --disable-translate --no-first-run --disable-features=Translate --check-for-update-interval=31536000 http://127.0.0.1:23130/?screen=kitchen
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target
