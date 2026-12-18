@@ -28,19 +28,19 @@ The person needs their own copy of this repository. Use **Use this template**, n
 a fork of a public repository must stay public, it carries the upstream history, and it is easy to open a pull
 request with personal content by mistake. A template copy starts with clean history and can be private.
 
-- On GitHub: open `https://github.com/<owner>/the-wall`, click **Use this template > Create a new repository**,
+- On GitHub: open `https://github.com/23blocks-OS/the-wall`, click **Use this template > Create a new repository**,
   choose **Private** (recommended: `local/wall.toml` will name their addresses), then clone it.
 - Or with the GitHub CLI:
 
   ```sh
-  gh repo create my-wall --template <owner>/the-wall --private --clone
+  gh repo create my-wall --template 23blocks-OS/the-wall --private --clone
   cd my-wall
   ```
 
 Then add upstream so updates can come in later (see "Updating from upstream"):
 
 ```sh
-git remote add upstream https://github.com/<owner>/the-wall.git
+git remote add upstream https://github.com/23blocks-OS/the-wall.git
 ```
 
 ## Step 1: Interview the person
@@ -191,10 +191,10 @@ checklist lines it touches.
 
 ## Updating from upstream
 
-Upstream fixes and new connectors arrive in `<owner>/the-wall`. To take them in:
+Upstream fixes and new connectors arrive in `23blocks-OS/the-wall`. To take them in:
 
 ```sh
-git remote add upstream https://github.com/<owner>/the-wall.git   # once
+git remote add upstream https://github.com/23blocks-OS/the-wall.git   # once
 git fetch upstream
 git merge upstream/main --allow-unrelated-histories               # the FIRST time only (a template copy has its own history)
 git merge upstream/main                                           # every time after that

@@ -20,7 +20,7 @@ Click **Use this template** on GitHub and make a **private** copy. A fork of a p
 and your copy will hold your config.
 
 ```sh
-gh repo create my-wall --template <owner>/the-wall --private --clone
+gh repo create my-wall --template 23blocks-OS/the-wall --private --clone
 ```
 
 ## The privacy promise

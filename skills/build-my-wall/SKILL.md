@@ -19,8 +19,8 @@ install.
 ## Steps
 
 0. **Copy:** GitHub "Use this template" (not a fork), private, or
-   `gh repo create my-wall --template <owner>/the-wall --private --clone`.
-   `git remote add upstream https://github.com/<owner>/the-wall.git`.
+   `gh repo create my-wall --template 23blocks-OS/the-wall --private --clone`.
+   `git remote add upstream https://github.com/23blocks-OS/the-wall.git`.
 1. **Interview:** who it is for, time zone, shared screens, calendars, mailboxes and providers, business addresses
    and domains, local model, machines, the always-on Linux machine, Tailscale. Propose a plan; get a yes.
 2. **Choose:** `ics_calendar`, `mail` (IMAP app password by default; Microsoft device code; Gmail API only if app
