@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>The Wall</title>
+<link rel="stylesheet" href="/wall.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="meta"><span class="brand" id="title">The Wall</span> · <b id="day"></b> · <span id="clock">--:--</span></div>
+  <div class="meta" id="modeline"></div>
+ </div>
+ <nav id="nav" aria-label="Pages"></nav>
+ <div id="pgm"><button id="pgb" type="button" aria-expanded="false" aria-controls="pgl"><span class="sr">Page: </span><span id="pgn">Main</span><i aria-hidden="true">▾</i></button>
+  <div id="pgl" hidden></div></div>
+</header>
+<main id="main" aria-live="polite"><section><div class="lead"><h1>Loading the wall.</h1><p class="dek">It reads its own server every 20 seconds.</p></div></section></main>
+<footer><span id="foot-privacy">Read-only · local · nothing leaves this network</span><span id="foot-live"></span></footer>
+<script src="/wall.js"></script>
+</body>
+</html>
