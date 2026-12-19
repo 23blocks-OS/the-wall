@@ -86,6 +86,14 @@ sudo nano /etc/systemd/system/the-wall-kiosk.service    # the screen name and th
 sudo systemctl enable --now the-wall-kiosk
 ```
 
+If the screen goes white after it is turned off and on, add the hotplug fix. When the screen comes back, it restarts the kiosk once, at most once a minute:
+
+```sh
+sudo install -m 755 deploy/the-wall-kiosk-hotplug /usr/local/sbin/
+sudo cp deploy/90-the-wall-kiosk-hotplug.rules /etc/udev/rules.d/
+sudo udevadm control --reload
+```
+
 The kiosk shows the shared view, never the owner view. To keep the screen on, turn off screen blanking in your
 system settings, or add `consoleblank=0` to the kernel command line.
 

@@ -1,0 +1,2 @@
+# Restart the wall kiosk when the screen comes back (turned off and on). See the-wall-kiosk-hotplug.
+ACTION=="change", SUBSYSTEM=="drm", ENV{HOTPLUG}=="1", RUN+="/usr/bin/systemd-run --no-block --collect --quiet /usr/local/sbin/the-wall-kiosk-hotplug"

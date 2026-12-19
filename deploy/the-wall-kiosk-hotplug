@@ -1,0 +1,16 @@
+#!/bin/sh
+# Chrome under cage can stop painting (a white screen) after the screen is turned off and on (a DRM hotplug).
+# Run by 90-the-wall-kiosk-hotplug.rules through systemd-run. It waits for the screen to settle, then restarts
+# the kiosk once: only if a screen is connected, only if the kiosk is running, at most once a minute.
+UNIT=${UNIT:-the-wall-kiosk}
+STAMP=/run/the-wall-kiosk-hotplug.stamp
+exec 9>/run/the-wall-kiosk-hotplug.lock
+flock -n 9 || exit 0
+sleep 4
+grep -qx connected /sys/class/drm/card*-*/status 2>/dev/null || exit 0
+systemctl is-active -q "$UNIT" || exit 0
+now=$(date +%s); last=$(cat $STAMP 2>/dev/null || echo 0)
+[ $((now - last)) -lt 60 ] && exit 0
+echo "$now" > $STAMP
+logger -t the-wall-kiosk-hotplug "screen reconnected: restarting $UNIT"
+systemctl restart "$UNIT"
